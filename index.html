@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studio M | Alta Performance & Elegância</title>
+    <style>
+        /* --- ESTILOS GERAIS --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --bg-principal: #0a0a0a;
+            --bg-secundario: #121212;
+            --bg-card: #1c1c1e;
+            --dourado: #d4af37;
+            --dourado-hover: #aa8c2c;
+            --texto-claro: #ffffff;
+            --texto-cinza: #a0a0a5;
+        }
+
+        body {
+            background-color: var(--bg-principal);
+            color: var(--texto-claro);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- HEADER & LOGO --- */
+        header {
+            background-color: rgba(10, 10, 10, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #222;
+            backdrop-filter: blur(10px);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo img {
+            height: 50px; /* Ajuste a altura conforme o seu logo */
+            object-fit: contain;
+        }
+
+        nav a {
+            color: var(--texto-claro);
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--dourado);
+        }
+
+        /* --- HERO (INTRODUÇÃO) --- */
+        .hero {
+            padding-top: 140px;
+            padding-bottom: 80px;
+            text-align: center;
+            background: linear-gradient(rgba(10,10,10,0.8), rgba(10,10,10,1)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1470') no-repeat center center/cover;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .hero h1 span {
+            color: var(--dourado);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--texto-cinza);
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        /* --- BOTÕES --- */
+        .btn-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            background-color: #25d366;
+            color: #fff;
+            padding: 12px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: transform 0.3s, background-color 0.3s;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-3px);
+            background-color: #20ba5a;
+        }
+
+        .btn-planos {
+            display: inline-block;
+            background-color: var(--dourado);
+            color: #000;
+            padding: 12px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-right: 15px;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .btn-planos:hover {
+            transform: translateY(-3px);
+            background-color: var(--dourado-hover);
+        }
+
+        /* --- PLANOS --- */
+        .planos-section {
+            padding: 80px 0;
+            background-color: var(--bg-secundario);
+            text-align: center;
+        }
+
+        .planos-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .planos-section h2 span {
+            color: var(--dourado);
+        }
+
+        .sub-titulo {
+            color: var(--texto-cinza);
+            margin-bottom: 50px;
+        }
+
+        .grid-planos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 100%));
+            gap: 30px;
+            justify-content: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .card-plano {
+            background-color: var(--bg-card);
+            border: 1px solid #222;
+            border-radius: 15px;
+            padding: 40px 30px;
+            transition: transform 0.3s, border-color 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-plano:hover {
+            transform: translateY(-5px);
+            border-color: var(--dourado);
+        }
+
+        .card-plano.destaque {
+            border: 2px solid var(--dourado);
+        }
+
+        .tag-destaque {
+            background-color: var(--dourado);
+            color: #000;
+            position: absolute;
+            top: 15px;
+            right: -30px;
+            transform: rotate(45deg);
+            padding: 5px 30px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .card-plano h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        /* Espaço para colocar a imagem do plano que você mencionou */
+        .imagem-plano-container {
+            width: 100%;
+            height: 200px;
+            background-color: #2a2a2c;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--texto-cinza);
+            overflow: hidden;
+        }
+
+        .imagem-plano-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* --- FOOTER & LOCALIZAÇÃO --- */
+        footer {
+            background-color: var(--bg-principal);
+            padding: 60px 0 20px;
+            border-top: 1px solid #222;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 150%));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-info h4 {
+            font-size: 1.2rem;
+            color: var(--dourado);
+            margin-bottom: 20px;
+        }
+
+        .footer-info p {
+            color: var(--texto-cinza);
+            margin-bottom: 10px;
+        }
+
+        .mapa-container {
+            width: 100%;
+            height: 200px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #333;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #222;
+            color: var(--texto-cinza);
+            font-size: 0.9rem;
+        }
+
+        /* --- RESPONSIVIDADE --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            header .container { flex-direction: column; height: auto; padding: 15px; }
+            nav { margin-top: 15px; }
+            .btn-planos { margin-bottom: 15px; margin-right: 0; display: block; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="https://via.placeholder.com/150x50?text=Studio+M+Logo" alt="Studio M Logo">
+            </div>
+            <nav>
+                <a href="#home">Início</a>
+                <a href="#planos">Planos</a>
+                <a href="#contato">Contato</a>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Seu corpo, sua melhor <span>versão</span>.</h1>
+            <p>No Studio M, combinamos um ambiente exclusivo, equipamentos de ponta e o direcionamento certo para você alcançar seus objetivos.</p>
+            <a href="#planos" class="btn-planos">Conhecer Planos</a>
+            <a href="https://wa.me/556796853497?text=Olá! Gostaria de falar com o personal do Studio M." target="_blank" class="btn-whatsapp">
+                Falar com o Personal
+            </a>
+        </div>
+    </section>
+
+    <section id="planos" class="planos-section">
+        <div class="container">
+            <h2>Nossos <span>Planos</span></h2>
+            <p class="sub-titulo">Escolha a melhor opção para a sua rotina e evolução</p>
+            
+            <div class="grid-planos">
+                <div class="card-plano">
+                    <h3>Plano Mensal</h3>
+                    <div class="imagem-plano-container">
+                        <img src="https://via.placeholder.com/350x200?text=Imagem+Plano+Mensal" alt="Detalhes Plano Mensal">
+                    </div>
+                    <a href="https://wa.me/556796853497?text=Olá! Quero saber mais sobre o Plano Mensal." target="_blank" class="btn-whatsapp" style="font-size: 0.95rem; padding: 10px 20px;">
+                        Garantir Vaga
+                    </a>
+                </div>
+
+                <div class="card-plano destaque">
+                    <div class="tag-destaque">Melhor Valor</div>
+                    <h3>Plano Anual</h3>
+                    <div class="imagem-plano-container">
+                        <img src="https://via.placeholder.com/350x200?text=Imagem+Plano+Anual" alt="Detalhes Plano Anual">
+                    </div>
+                    <a href="https://wa.me/556796853497?text=Olá! Quero saber mais sobre o Plano Anual." target="_blank" class="btn-whatsapp" style="font-size: 0.95rem; padding: 10px 20px;">
+                        Garantir Vaga
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contato">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h4>Studio M</h4>
+                    <p>Transformando vidas através do movimento.</p>
+                    <p><strong>Contato do Personal:</strong> (67) 99685-3497</p>
+                </div>
+                
+                <div class="footer-info">
+                    <h4>Nossa Localização</h4>
+                    <p>Campo Grande - MS</p>
+                    <div class="mapa-container">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d119614.36440656093!2d-54.6974776!3d-20.4619024!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9486e66af4d3cf63%3A0xffe74ec8c1cfa286!2sCampo%20Grande%2C%20MS!5e0!3m2!1spt-BR!2sbr!4v1710000000000!5m2!1spt-BR!2sbr" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Studio M. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
